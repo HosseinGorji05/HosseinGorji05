@@ -29,15 +29,13 @@ jobs:
       - name: Fetch contributions
         run: python scripts/fetch_contributions.py
 
-      - name: Render heatmap SVGs (dark + light)
-        run: |
-          python scripts/generate_streak_svg.py $GH_PROFILE_USER assets/contrib-heatmap-dark.svg
-          HEATMAP_THEME=light python scripts/generate_streak_svg.py $GH_PROFILE_USER assets/contrib-heatmap-light.svg
+      - name: Render skyline SVG
+        run: python scripts/make_skyline_svg.py assets/skyline.svg
 
       - name: Commit and push (if changed)
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/contrib-heatmap-dark.svg assets/contrib-heatmap-light.svg data/contributions.json
+          git add assets/skyline.svg data/contributions.json
           git diff --cached --quiet || git commit -m "chore: refresh contribution graph [skip ci]"
           git push
